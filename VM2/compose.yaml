@@ -1,0 +1,55 @@
+services:  
+  rabbitmq:
+    image: rabbitmq:3-management
+    hostname: rabbitmq
+    container_name: rabbitmq
+    restart: unless-stopped
+    
+    environment:
+     - RABBITMQ_DEFAULT_USER=admin
+     - RABBITMQ_DEFAULT_PASS=admin
+     - RABBITMQ_USER=root
+     - RABBITMQ_PASS=root
+  
+    healthcheck:
+      # tetsing health of rabbitmq
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q ping"] 
+      interval: 10s
+      timeout: 1s
+      retries: 3
+
+    ports:
+      - ${RABBITMQ_CONT_PORT}:${RABBITMQ_PORT}  
+      - ${RABBITMQ_CONT_MANAGER_PORT}:${RABBITMQ_MANAGER_PORT} 
+    networks:
+    -  net
+    volumes:
+      - rabbit-vol:/var/lib/rabbitmq  
+  
+  submit:
+    image: submit
+    pull_policy: always
+    build:
+      dockerfile: Dockerfile
+      context: .   
+    container_name: submit
+    restart: unless-stopped  
+    env_file:
+      - .env
+    depends_on: 
+      rabbitmq:
+        condition: service_healthy
+    ports:
+    - "${SUBMIT_CONT_PORT}:${SUBMIT_APP_PORT}"
+    networks:
+    - net
+    volumes:
+    - ./categories.json:/usr/src/app/categories.json
+
+volumes:
+  rabbit-vol:
+    driver: local
+
+networks:
+  net:
+    driver: bridge

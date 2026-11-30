@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SubmitFrontEnd</title>
+    <link href="submit_frontend.css" rel="stylesheet" >
+</head>
+<body>
+    <h1>Submit New Question</h1>
+    <p> Category </p>
+    <select id="SubmitDropDownMenu"> <option>New</option></select>
+    <div class="space"></div>
+    <input type="text" id="newCategory" maxlength="45" display="none"> 
+    <p> Question </p>
+    <input type="text" id="QuestionText" maxlength="80" > 
+    <div class="answers">
+        <p> Answer 1 </p>
+        <input type="text" id="answer1" maxlength="45"> 
+        <p> Answer 2 </p>
+        <input type="text" id="answer2" maxlength="45"> 
+        <p> Answer 3 </p>
+        <input type="text" id="answer3" maxlength="45"> 
+        <p> Answer 4 </p>
+        <input type="text" id="answer4" maxlength="45"> 
+    </div>
+    <p> Which answer is correct</p>
+    <input type="number" id="correctAnswer" min="1" max="4" step="1" value="1">
+    <div class="space"></div>
+    <button id="submitButton"> Sumbit Question</button>
+    <p id="feedbacktext"> </p>
+
+
+</body>
+<script src="submit_frontend.js"></script>
+</html>

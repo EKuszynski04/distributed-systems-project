@@ -1,0 +1,23 @@
+services:
+  db:  
+    image: mongo
+    container_name: mongo
+    restart: always
+    environment:
+      - DB_TYPE=${DB_TYPE}
+    env_file:
+      - .env              
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 1s
+      retries: 3
+    ports:
+    - ${MONGO_CONTAINER_PORT}:${MONGO_PORT}
+    
+    volumes:
+      - db:/data/db
+
+volumes:
+  db:
+    name: db

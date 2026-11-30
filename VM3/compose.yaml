@@ -1,0 +1,46 @@
+services:
+  kong:
+    image: kong
+    container_name: kong
+
+    # Enviroment variable used for kong
+    environment:
+      # Kong Database is not used
+      - KONG_DATABASE=off
+
+
+      - KONG_DECLARATIVE_CONFIG=/usr/kong.yaml
+
+      - KONG_PROXY_ACCESS_LOG=/dev/stdout
+
+
+      - KONG_ADMIN_ACCESS_LOG=/dev/stdout
+
+      - KONG_PROXY_ERROR_LOG=/dev/stderr
+
+      - KONG_ADMIN_ERROR_LOG=/dev/stderr
+
+      # - KONG_PROXY_LISTEN=0.0.0.0:8000, 0.0.0.0:8443 ssl
+
+      - KONG_ADMIN_LISTEN=0.0.0.0:8001, 0.0.0.0:8444
+
+      # Log type: debug provides the most wordy logs
+      - KONG_LOG_LEVEL=debug
+
+      # SSL certification files
+      - KONG_SSL_CERT=/etc/kong/fullchain.pem
+      - KONG_SSL_CERT_KEY=/etc/kong/privkey.pem
+    # Maps the ./kong.yaml file to match all the config declared in the enviroments above
+    # Maps and uses the certificates stored on the VM to use ssl 
+    volumes:
+      - ./kong.yaml:/usr/kong.yaml
+      - /home/certs/fullchain.pem:/etc/kong/fullchain.pem:ro
+      - /home/certs/key.pem:/etc/kong/privkey.pem:ro
+
+    #kong uses port 80 for http and port 443 for https
+    ports:
+      - "80:8000"             # kong default API entrypoint for http. Container -> Kong app for http
+      - "443:8443"            # kong default API entrypoint for https. Container -> Kong app for https. 
+      - "127.0.0.1:8001:8001" # kong default management API using http on local host if you want to use it
+      - "127.0.0.1:8444:8444" # kong default management API using https on local host if you want to use it
+

@@ -1,0 +1,59 @@
+services:  
+  question: 
+    image: question
+    pull_policy: always 
+    build: 
+      dockerfile: Dockerfile
+      context: .
+    container_name: question
+    restart: always
+    env_file:
+      - .env
+    environment:
+      - DB_TYPE=${DB_TYPE}
+    ports:
+      - ${QUESTION_APP_CONT_PORT}:${QUESTION_APP_PORT}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  etl: 
+    image: etl
+    pull_policy: always 
+    build: 
+      dockerfile: etl.Dockerfile
+      context: .
+    container_name: etl
+    restart: always
+    env_file:
+      - .env
+    environment:
+      - DB_TYPE=${DB_TYPE}
+    ports:
+      - ${ETL_CONT_PORT}:${ETL_APP_PORT}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql
+    container_name: mysql
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DB_TYPE=${DB_TYPE}
+    ports:
+      - ${MYSQL_CONTAINER_PORT}:${MYSQL_PORT}
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -u $MYSQL_USER -p$MYSQL_PASSWORD -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 1s
+      retries: 5
+    volumes:
+     - db:/var/lib/mysql
+volumes:
+  data:
+    name: data 
+  db:
+    name: db

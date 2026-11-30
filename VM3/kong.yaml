@@ -1,0 +1,90 @@
+_format_version: "3.0"
+
+# Stores all the endpoints to access different contiainers
+# All ips used are private meaning they can all communicate with eachother on the azure virtual network
+services:
+  - name: QuestionMicroserviceVM1                                      
+    url: http://10.0.0.4:4000
+    routes:
+      - name: categories_vm1
+        paths:
+          - /categories                                
+        strip_path: false
+
+      - name: question
+        paths:
+          - /question
+          - /question/*
+        strip_path: false
+  
+      - name: questionAPI
+        paths:
+          - /vm1
+        strip_path: true
+
+  - name: SubmitMicroserviceVM2  
+    url: http://10.0.0.5:4200
+    routes:
+      - name: categories_vm2
+        paths:
+          - /categories  
+        strip_path: false
+
+      - name: submit
+        paths:
+          - /submit 
+        strip_path: false
+
+      - name: submitAPI
+        paths:
+          - /vm2
+        strip_path: true
+
+  - name: ModerateMicroserviceVM4
+    url: http://10.1.0.4:4100
+    routes:
+      - name: moderate
+        paths: 
+          - /moderate
+        strip_path: false
+
+
+      - name: categories_vm4
+        paths:
+          - /categories
+        strip_path: false
+
+
+      - name: ModerateAPIs
+        paths:
+          - /vm4
+        strip_path: true
+
+  # - name: rabbitMQSubmitManagment
+  #   url: http://10.0.0.5:4202
+  #   routes:
+  #     - name: rabbitmq_vm2
+  #       paths:
+  #         - /rabbitmqManagmentSubmit
+  #       strip_path: true
+    
+  # - name: rabbitMQModerateManagment
+  #   url: http://10.1.0.4:4102
+  #   routes:
+  #     - name: rabbitmq_vm4
+  #       paths:
+  #         - /rabbitmqManagmentModerate
+  #       strip_path: true
+    
+
+plugins:
+  - name: rate-limiting
+    service: QuestionMicroserviceVM1
+    config:
+      minute: 9 
+
+  - name: rate-limiting
+    service: SubmitMicroserviceVM2
+    config:
+      minute: 6
+

@@ -1,0 +1,60 @@
+body {
+    background-color: black;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    display: flex;
+
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    font-size: 80px;
+    font-weight: 600;
+    height: 30px;
+}
+
+form{
+    padding: 3px;
+    border-color: white;
+    background-color: white;
+    width: 130px;
+    line-height: normal;
+    margin: auto;
+    display: block;
+    text-align-last: center; 
+}
+
+p{
+    color: whitesmoke;
+    font-size: 40px;
+    text-align-last: center;
+    height: 20px;
+
+}
+
+button{
+    background-color: white;
+    color: black;
+    font-size: 40px;
+    text-align-last: center;
+    margin: auto;
+    display: block;
+    padding: 15px;
+    border-radius: 3px;
+    border-color: white;
+}
+
+.answers {
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: start; 
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    padding-top: 10px;
+}
+.space {
+    height: 15px; 
+}

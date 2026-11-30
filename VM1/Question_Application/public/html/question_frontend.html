@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuestionFrontEnd</title>
+    <link href="question_frontend.css" rel="stylesheet" >
+</head>
+<body>
+    <h1>Question Service</h1>
+    <p>Chose Question Category</p>
+
+    <select id="QuestionDropDownMenu"> <option>Any</option> </select>
+
+    <div class="space"></div>
+
+    <div class="questions">
+        <p id="QuestionText"></p>
+        <div class="space"></div>
+        <div class="answer">
+            <button id="Answer1Btn"  class="answerBtn">Answer 1</button> 
+        </div>
+        <div class="answer">
+            <button id="Answer2Btn"  class="answerBtn">Answer 2</button> 
+            </div>
+        <div class="answer">
+            <button id="Answer3Btn" class="answerBtn">Answer 3</button > 
+            </div>
+        <div class="answer"> 
+            <button id="Answer4Btn"  class="answerBtn">Answer 4</button> 
+        </div>
+        <h2 id="ResultText"> </h2>
+        
+    </div>
+
+    <div class="space"></div>
+    <button id="QuestionBtn">Get Question</button>   
+</body>
+<script src="question_frontend.js"></script>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moderate</title>
+    <link href="moderate_frontend.css" rel="stylesheet" >
+</head>
+<body>
+    <h1>Moderation of Questions</h1>
+
+    <p id="waitingText"> Waiting for question...</p>
+    <div class="Category">
+        <p id="CategoryName"> Category Name: </p>
+        <select id="dropdownmenu"> <option>New</option></select>
+        <input type="text" id="categoryTextBox" size="50" maxlength="45">
+    </div>
+
+    <div class="QnA">
+        <p id="questionLabel"> Question </p>
+        <input type="text" id="question" size="50" maxlength="80">
+        <p id="answer1Label"> Answer 1 </p>
+        <input type="text" id="answer1" maxlength="45"> 
+        <p id="answer2Label"> Answer 2 </p>
+        <input type="text" id="answer2" maxlength="45"> 
+        <p id="answer3Label"> Answer 3 </p>
+        <input type="text" id="answer3" maxlength="45"> 
+        <p id="answer4Label"> Answer 4 </p>
+        <input type="text" id="answer4" maxlength="45"> 
+    </div>
+    <p id="userCorrectAnswerText"> User Selected Correct Answer:  </p>
+    <div class="space"></div>
+    <p id="correctAnswerText"> Moderator Selected Correct Answer:  </p>
+    <input type="number" id="correctAnswer" min="1" max="4" step="1" value="1">
+
+    <p id="feedbacktext"> feedback</p>
+    <div class="space"></div>
+    <button id="submitButton"> Submit Question</button>
+    <div class="space"></div>
+    <button id="rejectButton"> Reject Question</button>
+    
+
+</body>
+<script src="moderate_frontend.js"></script>
+</html>

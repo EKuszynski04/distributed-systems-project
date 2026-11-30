@@ -1,0 +1,19 @@
+# Environment variables
+.env
+.env.*
+
+# Node modules
+node_modules/
+
+# Private Keys 
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Photoshop
+.psd
+*.psd

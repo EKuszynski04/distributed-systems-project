@@ -1,0 +1,108 @@
+body {
+    background-color: black;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    display: flex;
+    height: 100vh;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    font-size: 80px;
+    font-weight: 600;
+    height: 30px;
+}
+
+form{
+    padding: 3px;
+    border-color: white;
+    background-color: white;
+    width: 100px;
+    line-height: normal;
+    margin: auto;
+    display: block;
+    text-align-last: center; 
+}
+
+select {
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 3px;
+    border-color: white;
+    background-color: white;
+    color: black;
+    cursor: pointer;
+    width: 200px;
+    margin: auto;
+    display: block;
+
+}
+
+p{
+    color: whitesmoke;
+    font-size: 40px;
+    text-align-last: center;
+    height: 20px;
+    padding: 25px;
+}
+
+h2{
+    color: whitesmoke;
+    font-size: 25px;
+    text-align-last: center;
+    height: 10px;
+}
+
+
+button{
+    background-color: white;
+    color: black;
+    font-size: 40px;
+    text-align-last: center;
+    margin: auto;
+    display: block;
+    padding: 15px;
+    border-radius: 3px;
+    border-color: white;
+}
+
+.questions {
+    width: 1000px;
+    height: auto; 
+    background-color: grey; 
+    border: 5px solid white; 
+    display: none;
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: start; 
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.answer {
+    width: 400px;
+    height: auto; 
+    background-color: darkkhaki; 
+    border: 2px solid white; 
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.answerBtn {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.space {
+
+    height: 8px; 
+
+}
