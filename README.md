@@ -1,6 +1,6 @@
 # Distributed  Systems Project
 
-University final year project to develop a fully distributed system. A microservice based multiple choice question and answer service. Implements a containerised architecture that allows users to request random jokes and submit new ones asynchronously.
+University final year project to develop a fully distributed system. A microservice based multiple choice question and answer service. Implements a containerised architecture that allows users to request ramdom multiple choice questions and submit new ones asynchronously.
 
 ## Architecture
 
